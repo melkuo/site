@@ -108,6 +108,39 @@ h3 { font-weight: 550; letter-spacing: -0.012em; }
   max-width: 34rem;
 }
 
+.uber-products {
+  display: grid;
+  gap: 0.65rem;
+  list-style: none;
+  margin-top: 0.6rem;
+  padding-left: 1.1rem;
+}
+
+.uber-products li {
+  display: grid;
+  font-size: 0.9375rem;
+  gap: 0.55rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  line-height: 1.5;
+  position: relative;
+}
+
+.uber-products li::before {
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  content: "";
+  height: 0.92rem;
+  left: -1.1rem;
+  position: absolute;
+  top: -0.22rem;
+  width: 0.625rem;
+}
+
+.uber-product-name,
+.uber-products span {
+  color: var(--muted);
+}
+
 .entry.compact + .entry.compact { margin-top: -0.85rem; }
 
 a {
@@ -135,8 +168,9 @@ a:focus-visible {
 
 @media (max-width: 34rem) {
   body { padding-inline: 1.25rem; }
-  .entry-heading { gap: 0.15rem; grid-template-columns: 1fr; }
+  .entry-heading { gap: 0.5rem; grid-template-columns: minmax(0, 1fr) auto; }
   .work-heading { column-gap: 0.5rem; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .uber-products li { gap: 0.1rem; grid-template-columns: 1fr; }
   .year { font-size: 0.875rem; }
 }
 
